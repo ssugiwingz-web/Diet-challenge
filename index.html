@@ -197,24 +197,31 @@
   .note-input::placeholder{color:#bdb8cd;}
 
   /* ── 운동 시간 / 추가 운동 ── */
-  .time-row{display:flex;align-items:center;gap:7px;margin:9px 0 9px;}
+  .time-row{display:flex;align-items:center;gap:7px;margin:10px 0 6px;}
   .time-label{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink2);flex:0 0 auto;letter-spacing:-.2px;}
   .time-label svg{width:14px;height:14px;color:var(--pink);}
+  .time-range{display:flex;align-items:center;gap:5px;margin:5px 0 3px;}
+  .time-sep{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--faint);letter-spacing:-.3px;padding:0 1px;}
   .time-field{
-    flex:1;min-width:0;display:flex;align-items:center;height:42px;padding:0 6px 0 11px;
+    flex:1 1 0;min-width:0;display:flex;align-items:center;height:44px;padding:0 4px 0 9px;
     border-radius:13px;background:var(--field);border:1px solid var(--line);
     transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
   }
   .time-field:focus-within{border-color:var(--lilac-line);background:#fff;box-shadow:0 0 0 4px rgba(139,124,246,.09);}
   .time-field input[type=time]{
-    flex:1;min-width:0;width:100%;height:100%;border:0;background:transparent;outline:none;
+    flex:1 1 auto;min-width:0;width:100%;height:100%;border:0;background:transparent;outline:none;
     font-size:16px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.2px;
     padding:0;
   }
   .time-field input[type=time]::-webkit-datetime-edit{padding:0;}
-  .time-field input[type=time]::-webkit-calendar-picker-indicator{opacity:.5;margin-left:2px;}
+  .time-field input[type=time]::-webkit-calendar-picker-indicator{opacity:.45;margin:0 0 0 4px;padding:0;width:16px;height:16px;}
+  .time-note{
+    flex:0 0 auto;font-size:11px;font-weight:800;color:var(--mint-deep);background:var(--mint-soft);
+    border-radius:9px;padding:3px 8px;letter-spacing:-.2px;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .time-note[hidden]{display:none;}
   .time-clear{
-    flex:0 0 auto;height:32px;padding:0 10px;border-radius:10px;background:#f4f2fb;
+    flex:0 0 auto;margin-left:auto;height:32px;padding:0 10px;border-radius:10px;background:#f4f2fb;
     color:var(--ink2);font-size:11px;font-weight:800;letter-spacing:-.2px;
   }
   .time-clear[hidden]{display:none;}
@@ -469,10 +476,17 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7.5 12,12 15.5,14"/></svg>
                 운동 시간
               </span>
-              <label class="time-field" for="exerciseTime">
-                <input type="time" id="exerciseTime" step="60" aria-label="운동 시간 선택">
+              <span class="time-note" id="exerciseDur" hidden></span>
+              <button class="time-clear" data-act="clearTime" data-target="main" id="exerciseTimeClear" aria-label="운동 시간 지우기" hidden>지우기</button>
+            </div>
+            <div class="time-range">
+              <label class="time-field" for="exerciseStart">
+                <input type="time" id="exerciseStart" step="60" aria-label="운동 시작 시간">
               </label>
-              <button class="time-clear" data-act="clearTime" data-target="exerciseTime" id="exerciseTimeClear" aria-label="운동 시간 지우기" hidden>지우기</button>
+              <span class="time-sep" aria-hidden="true">~</span>
+              <label class="time-field" for="exerciseEnd">
+                <input type="time" id="exerciseEnd" step="60" aria-label="운동 종료 시간">
+              </label>
             </div>
             <div class="chips" id="exerciseTypes" role="group" aria-label="운동 종류"></div>
             <input class="note-input" id="exerciseNote" type="text" maxlength="60" placeholder="예: 공원 3바퀴, 컨디션 좋음">
@@ -493,10 +507,17 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><polyline points="12,7.5 12,12 15.5,14"/></svg>
                 운동 시간
               </span>
-              <label class="time-field" for="extraExerciseTime">
-                <input type="time" id="extraExerciseTime" step="60" aria-label="추가 운동 시간 선택">
+              <span class="time-note" id="extraDur" hidden></span>
+              <button class="time-clear" data-act="clearTime" data-target="extra" id="extraTimeClear" aria-label="추가 운동 시간 지우기" hidden>지우기</button>
+            </div>
+            <div class="time-range">
+              <label class="time-field" for="extraExerciseStart">
+                <input type="time" id="extraExerciseStart" step="60" aria-label="추가 운동 시작 시간">
               </label>
-              <button class="time-clear" data-act="clearTime" data-target="extraExerciseTime" id="extraTimeClear" aria-label="추가 운동 시간 지우기" hidden>지우기</button>
+              <span class="time-sep" aria-hidden="true">~</span>
+              <label class="time-field" for="extraExerciseEnd">
+                <input type="time" id="extraExerciseEnd" step="60" aria-label="추가 운동 종료 시간">
+              </label>
             </div>
             <div class="chips" id="extraTypes" role="group" aria-label="추가 운동 종류"></div>
             <input class="note-input" id="extraExerciseNote" type="text" maxlength="60" placeholder="예: 저녁 산책 20분">
@@ -669,7 +690,7 @@
         <button class="danger" data-act="wipe">모든 기록 삭제</button>
         <p class="footnote" style="text-align:center">되돌릴 수 없어요. 먼저 백업을 받아두세요.</p>
       </div>
-      <p class="footnote" style="text-align:center;margin:14px 0 6px;">다이어트 챌린지 · 혼자 쓰는 기록장 · v1.0</p>
+      <p class="footnote" style="text-align:center;margin:14px 0 6px;">다이어트 챌린지 · 혼자 쓰는 기록장 · v1.1</p>
     </section>
   </main>
 
@@ -846,8 +867,9 @@ function persistPhoto(rec){
 /* ══════════════ 기록 모델 ══════════════ */
 function blankDay(date){
   return { date:date, weightAM:null, weightPM:null, waterAMCups:0, waterPMCups:0,
-           exercise:false, exerciseType:'', exerciseNote:'', exerciseTime:'',
-           extraExercise:false, extraExerciseTime:'', extraExerciseType:'', extraExerciseNote:'',
+           exercise:false, exerciseType:'', exerciseNote:'', exerciseStart:'', exerciseEnd:'', exerciseTime:'',
+           extraExercise:false, extraExerciseStart:'', extraExerciseEnd:'', extraExerciseTime:'',
+           extraExerciseType:'', extraExerciseNote:'',
            updatedAt:0 };
 }
 function timeOrEmpty(v){
@@ -856,6 +878,33 @@ function timeOrEmpty(v){
   var h=+m[1], mi=+m[2];
   if(!(h>=0 && h<24 && mi>=0 && mi<60)) return '';
   return pad(h)+':'+pad(mi);
+}
+/* 'HH:MM' → 분 단위(0~1439), 아니면 null */
+function timeMinutes(v){
+  var m=/^(\d{2}):(\d{2})$/.exec(String(v||''));
+  if(!m) return null;
+  var h=+m[1], mi=+m[2];
+  return (h>=0 && h<24 && mi>=0 && mi<60) ? h*60+mi : null;
+}
+/* 시작~종료 사이 분 (자정을 넘기면 다음 날로 계산) */
+function rangeMinutes(start, end){
+  var a=timeMinutes(start), b=timeMinutes(end);
+  if(a==null || b==null) return 0;
+  var d=b-a;
+  if(d<0) d+=1440;
+  return d;
+}
+function durationText(min){
+  if(!min) return '';
+  var h=Math.floor(min/60), m=min%60;
+  if(!h) return m+'분';
+  return m ? h+'시간 '+m+'분' : h+'시간';
+}
+function timeRangeText(start, end){
+  if(start && end) return start+'~'+end;
+  if(start) return start;
+  if(end) return '~'+end;
+  return '';
 }
 function normalizeDay(raw){
   if(!raw || typeof raw!=='object' || !/^\d{4}-\d{2}-\d{2}$/.test(String(raw.date||''))) return null;
@@ -866,9 +915,13 @@ function normalizeDay(raw){
   d.exercise = !!raw.exercise;
   d.exerciseType = typeof raw.exerciseType==='string' ? raw.exerciseType : '';
   d.exerciseNote = typeof raw.exerciseNote==='string' ? raw.exerciseNote : '';
-  d.exerciseTime = timeOrEmpty(raw.exerciseTime);
+  d.exerciseStart = timeOrEmpty(raw.exerciseStart) || timeOrEmpty(raw.exerciseTime);
+  d.exerciseEnd = timeOrEmpty(raw.exerciseEnd);
+  d.exerciseTime = d.exerciseStart;
   d.extraExercise = !!raw.extraExercise;
-  d.extraExerciseTime = timeOrEmpty(raw.extraExerciseTime);
+  d.extraExerciseStart = timeOrEmpty(raw.extraExerciseStart) || timeOrEmpty(raw.extraExerciseTime);
+  d.extraExerciseEnd = timeOrEmpty(raw.extraExerciseEnd);
+  d.extraExerciseTime = d.extraExerciseStart;
   d.extraExerciseType = typeof raw.extraExerciseType==='string' ? raw.extraExerciseType : '';
   d.extraExerciseNote = typeof raw.extraExerciseNote==='string' ? raw.extraExerciseNote : '';
   d.updatedAt = +raw.updatedAt||0;
@@ -1044,15 +1097,16 @@ function renderWater(period){
 }
 var SHORT_TYPE={'빠르게 걷기':'걷기','요가·스트레칭':'요가'};
 function typeShort(t){ return SHORT_TYPE[t]||t; }
-function exPart(type, time){
+function exPart(type, start, end){
   var label = type ? typeShort(type) : '운동';
-  return time ? label+'('+time+')' : label;
+  var r = timeRangeText(start, end);
+  return r ? label+'('+r+')' : label;
 }
 function exerciseSummary(rec){
   if(!rec) return '';
   var parts=[];
-  if(rec.exercise) parts.push(exPart(rec.exerciseType, rec.exerciseTime));
-  if(rec.extraExercise) parts.push('추가 '+exPart(rec.extraExerciseType, rec.extraExerciseTime));
+  if(rec.exercise) parts.push(exPart(rec.exerciseType, rec.exerciseStart, rec.exerciseEnd));
+  if(rec.extraExercise) parts.push('추가 '+exPart(rec.extraExerciseType, rec.extraExerciseStart, rec.extraExerciseEnd));
   return parts.join(' + ');
 }
 function renderChips(wrapId, act, current){
@@ -1063,26 +1117,43 @@ function renderChips(wrapId, act, current){
   }
   $(wrapId).innerHTML=chips;
 }
+function renderTimeNote(id, start, end){
+  var el=$(id);
+  if(!el) return;
+  var both = !!(start && end);
+  var min = both ? rangeMinutes(start, end) : 0;
+  if(both && min===0){ el.hidden=false; el.textContent='시작·종료가 같아요'; return; }
+  if(min>0){ el.hidden=false; el.textContent='총 '+durationText(min); return; }
+  el.hidden=true; el.textContent='';
+}
 function renderExSummary(){
   var rec=state.days[state.date];
-  var sum=exerciseSummary(rec);
+  var chips=[];
+  if(rec && rec.exercise) chips.push(exPart(rec.exerciseType, rec.exerciseStart, rec.exerciseEnd));
+  if(rec && rec.extraExercise) chips.push('추가 '+exPart(rec.extraExerciseType, rec.extraExerciseStart, rec.extraExerciseEnd));
   var el=$('exSummary');
-  el.hidden=!sum;
-  if(!sum){ el.innerHTML=''; return; }
-  el.innerHTML=sum.split(' + ').map(function(part){
+  el.hidden=!chips.length;
+  if(!chips.length){ el.innerHTML=''; return; }
+  var html=chips.map(function(part){
     return '<span class="sum-chip">'+esc(part)+'</span>';
   }).join('<span class="plus">+</span>');
+  var total = rec ? rangeMinutes(rec.exerciseStart, rec.exerciseEnd)+rangeMinutes(rec.extraExerciseStart, rec.extraExerciseEnd) : 0;
+  if(total>0) html+='<span class="plus">·</span><span class="sum-chip">총 '+esc(durationText(total))+'</span>';
+  el.innerHTML=html;
 }
 function renderExercise(){
   var rec=state.days[state.date];
   var on=!!(rec && rec.exercise);
   $('exerciseBtn').setAttribute('aria-pressed', on?'true':'false');
   $('exerciseDetail').hidden=!on;
-  $('exHeadRight').textContent = on ? (rec.exerciseTime || '운동 완료') : (rec && rec.extraExercise ? '추가 운동' : '');
+  var range = rec ? timeRangeText(rec.exerciseStart, rec.exerciseEnd) : '';
+  $('exHeadRight').textContent = on ? (range || '운동 완료') : (rec && rec.extraExercise ? '추가 운동' : '');
   renderChips('exerciseTypes','type', rec?rec.exerciseType:'');
-  var time=$('exerciseTime');
-  if(document.activeElement!==time) time.value = rec ? (rec.exerciseTime||'') : '';
-  $('exerciseTimeClear').hidden = !(rec && rec.exerciseTime);
+  var st=$('exerciseStart'), en=$('exerciseEnd');
+  if(document.activeElement!==st) st.value = rec ? (rec.exerciseStart||'') : '';
+  if(document.activeElement!==en) en.value = rec ? (rec.exerciseEnd||'') : '';
+  $('exerciseTimeClear').hidden = !(rec && (rec.exerciseStart||rec.exerciseEnd));
+  renderTimeNote('exerciseDur', rec?rec.exerciseStart:'', rec?rec.exerciseEnd:'');
   var note=$('exerciseNote');
   if(document.activeElement!==note) note.value = rec ? (rec.exerciseNote||'') : '';
   renderExtra();
@@ -1094,9 +1165,11 @@ function renderExtra(){
   $('extraToggle').setAttribute('aria-checked', on?'true':'false');
   $('extraDetail').hidden=!on;
   renderChips('extraTypes','extraType', rec?rec.extraExerciseType:'');
-  var time=$('extraExerciseTime');
-  if(document.activeElement!==time) time.value = rec ? (rec.extraExerciseTime||'') : '';
-  $('extraTimeClear').hidden = !(rec && rec.extraExerciseTime);
+  var st=$('extraExerciseStart'), en=$('extraExerciseEnd');
+  if(document.activeElement!==st) st.value = rec ? (rec.extraExerciseStart||'') : '';
+  if(document.activeElement!==en) en.value = rec ? (rec.extraExerciseEnd||'') : '';
+  $('extraTimeClear').hidden = !(rec && (rec.extraExerciseStart||rec.extraExerciseEnd));
+  renderTimeNote('extraDur', rec?rec.extraExerciseStart:'', rec?rec.extraExerciseEnd:'');
   var note=$('extraExerciseNote');
   if(document.activeElement!==note) note.value = rec ? (rec.extraExerciseNote||'') : '';
 }
@@ -1364,26 +1437,29 @@ function setExtraType(t){
   saveDay(rec);
   renderExtra(); renderExSummary();
 }
-function commitExTime(id, immediate){
-  var el=$(id);
-  var v=timeOrEmpty(el.value);
-  if(el.value!==v) el.value=v;
+function commitExRange(which, immediate){
+  var isMain = which==='main';
+  var stEl=$(isMain?'exerciseStart':'extraExerciseStart');
+  var enEl=$(isMain?'exerciseEnd':'extraExerciseEnd');
+  var sv=timeOrEmpty(stEl.value), ev=timeOrEmpty(enEl.value);
+  if(stEl.value!==sv) stEl.value=sv;
+  if(enEl.value!==ev) enEl.value=ev;
   var rec=ensureDay(state.date);
-  if(id==='exerciseTime'){ rec.exercise=true; rec.exerciseTime=v; }
-  else { rec.extraExercise=true; rec.extraExerciseTime=v; }
+  if(isMain){ rec.exercise=true; rec.exerciseStart=sv; rec.exerciseEnd=ev; rec.exerciseTime=sv; }
+  else { rec.extraExercise=true; rec.extraExerciseStart=sv; rec.extraExerciseEnd=ev; rec.extraExerciseTime=sv; }
   if(immediate) saveDay(rec); else saveSoon(rec);
-  $('exerciseTimeClear').hidden=!(state.days[state.date] && state.days[state.date].exerciseTime);
-  $('extraTimeClear').hidden=!(state.days[state.date] && state.days[state.date].extraExerciseTime);
-  $('exHeadRight').textContent = state.days[state.date].exercise
-    ? (state.days[state.date].exerciseTime || '운동 완료')
-    : (state.days[state.date].extraExercise ? '추가 운동' : '');
+  $(isMain?'exerciseTimeClear':'extraTimeClear').hidden = !(sv||ev);
+  $('exHeadRight').textContent = rec.exercise
+    ? (timeRangeText(rec.exerciseStart, rec.exerciseEnd) || '운동 완료')
+    : (rec.extraExercise ? '추가 운동' : '');
+  renderTimeNote(isMain?'exerciseDur':'extraDur', sv, ev);
   renderExSummary();
 }
-function clearExTime(id){
+function clearExTime(which){
+  var isMain = which==='main';
   var rec=ensureDay(state.date);
-  if(id==='exerciseTime') rec.exerciseTime='';
-  else rec.extraExerciseTime='';
-  $(id).value='';
+  if(isMain){ rec.exerciseStart=''; rec.exerciseEnd=''; rec.exerciseTime=''; }
+  else { rec.extraExerciseStart=''; rec.extraExerciseEnd=''; rec.extraExerciseTime=''; }
   saveDay(rec);
   renderExercise();
 }
@@ -1747,14 +1823,16 @@ document.addEventListener('input', function(e){
   else if(t.id==='extraExerciseNote'){
     var rec2=ensureDay(state.date); rec2.extraExerciseNote=t.value; saveSoon(rec2);
   }
-  else if(t.id==='exerciseTime' || t.id==='extraExerciseTime'){ commitExTime(t.id, false); }
+  else if(t.id==='exerciseStart' || t.id==='exerciseEnd'){ commitExRange('main', false); }
+  else if(t.id==='extraExerciseStart' || t.id==='extraExerciseEnd'){ commitExRange('extra', false); }
   else if(t.id==='photoNote'){ onPhotoNoteInput(); }
 });
 document.addEventListener('change', function(e){
   var t=e.target;
   if(t.matches && t.matches('input[data-weight]')) commitWeight(t);
   else if(t.id==='datePicker'){ changeDate(t.value||todayStr()); }
-  else if(t.id==='exerciseTime' || t.id==='extraExerciseTime'){ commitExTime(t.id, true); }
+  else if(t.id==='exerciseStart' || t.id==='exerciseEnd'){ commitExRange('main', true); }
+  else if(t.id==='extraExerciseStart' || t.id==='extraExerciseEnd'){ commitExRange('extra', true); }
   else if(t.id==='photoInput'){ if(t.files && t.files.length) addPhotos(t.files); t.value=''; }
   else if(t.id==='importInput'){ if(t.files && t.files[0]) importBackup(t.files[0]); t.value=''; }
 });
